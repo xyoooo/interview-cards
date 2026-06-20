@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111711">
+  <title>Backend Recall</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main id="app">
+    <section id="topics-view" class="view is-active" aria-labelledby="library-title">
+      <header class="library-header">
+        <a class="brand" href="#" aria-label="Backend Recall home">
+          <span class="brand-mark">BR</span>
+          <span>Backend Recall</span>
+        </a>
+        <p class="eyebrow">INTERVIEW STUDY DECK</p>
+        <h1 id="library-title">Make the answer<br><em>second nature.</em></h1>
+        <p class="intro">Choose a topic. Think it through. Flip the card. Repeat until the language feels like yours.</p>
+        <div class="library-meta">
+          <span id="question-total">0 QUESTIONS</span>
+          <span>15 CORE TOPICS</span>
+          <span>1 DEEP-DIVE SET</span>
+        </div>
+      </header>
+      <div id="topic-grid" class="topic-grid" aria-label="Interview topics"></div>
+      <footer class="library-footer">
+        <span>Built from your interview question set</span>
+        <span>Click any topic to begin →</span>
+      </footer>
+    </section>
+
+    <section id="study-view" class="view" aria-live="polite">
+      <header class="study-header">
+        <button id="back-button" class="back-button" type="button" aria-label="Return to all topics">
+          <span aria-hidden="true">←</span> All topics
+        </button>
+        <div class="study-brand"><span class="brand-mark">BR</span><span>Backend Recall</span></div>
+        <div id="progress-label" class="progress-label">RANDOM MODE</div>
+      </header>
+
+      <div class="study-shell">
+        <div class="topic-heading">
+          <span id="study-kicker" class="eyebrow"></span>
+          <h2 id="study-title"></h2>
+        </div>
+
+        <div class="card-stage">
+          <button id="prev-button" class="nav-button prev" type="button" aria-label="Draw another random question">←</button>
+          <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Question card. Click to reveal answer.">
+            <div class="card-inner">
+              <article class="card-face card-front">
+                <div class="card-topline"><span>QUESTION</span><span id="front-count"></span></div>
+                <p id="question-text" class="card-question"></p>
+                <div class="flip-hint"><span class="flip-icon">↻</span> Tap to reveal the answer</div>
+              </article>
+              <article class="card-face card-back">
+                <div class="card-topline"><span>SHORT ANSWER</span><span id="back-count"></span></div>
+                <p id="answer-text" class="card-answer"></p>
+                <div class="flip-hint"><span class="flip-icon">↻</span> Tap to see the question</div>
+              </article>
+            </div>
+          </div>
+          <button id="next-button" class="nav-button next" type="button" aria-label="Draw another random question">→</button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+        <div class="study-help"><span>← → &nbsp; Draw a random question</span><span>Space &nbsp; Flip card</span></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
